@@ -35,7 +35,56 @@ const CONFIG_PRODUITS = {
   toledo: {
     url: 'http://localhost:5500',
     commande: "cd traducteur-pdf/backend && uvicorn app.main:app --port 8000  (puis)  cd traducteur-pdf/frontend && python3 -m http.server 5500",
-    shots: [{}],
+    // Thème sombre et mode avancé posés dans le profil vierge de Puppeteer, puis rechargement. Les documents dont le
+    // nom ne doit pas devenir public (source « Anna's Archive ») sont masqués de la Bibliothèque et de « Vos traductions ».
+    shots: [
+      {   // 1. Accueil : « Que voulez-vous faire ? » et les traductions en cours ou terminées
+        avant: async (page) => {
+          await page.evaluate(() => { localStorage.setItem('theme', 'dark'); localStorage.setItem('modeAvance', '1'); localStorage.setItem('module', 'import'); });
+          await page.reload({ waitUntil: 'networkidle2' });
+          await new Promise((r) => setTimeout(r, 1500));
+          await toledoMasquerPrives(page);
+        },
+      },
+      {   // 2. Bibliothèque : chapitre 9 traduit par qwen3.8:27b, original et traduction côte à côte
+        avant: async (page) => {
+          await page.evaluate(() => activerModule('bibliotheque'));
+          await new Promise((r) => setTimeout(r, 1000));
+          await toledoMasquerPrives(page);
+          await page.evaluate(() => {
+            [...document.querySelectorAll('#module-bibliotheque .sidebar-item')]
+              .find((i) => /Chapter 9/.test(i.textContent)).click();
+          });
+          await new Promise((r) => setTimeout(r, 1500));
+          await page.evaluate(() => document.getElementById('doc-comparer').click());
+          await new Promise((r) => setTimeout(r, 1500));
+          await toledoMasquerPrives(page);   // la liste est redessinée au choix du document
+        },
+      },
+      {   // 3. Fiche d'étude (points clés + quiz) du chapitre 9, à côté du texte traduit
+        avant: async (page) => {
+          await page.evaluate(() => {
+            [...document.querySelectorAll('#module-bibliotheque .sidebar-item')]
+              .find((i) => /Grace Lindsa/.test(i.textContent)).click();
+          });
+          await new Promise((r) => setTimeout(r, 2500));
+          // Texte masqué : la fiche occupe la place. Puis défilement jusqu'à la fiche du chapitre 9 (le choix d'un
+          // chapitre redessine le panneau, d'où le défilement en dernier).
+          await page.evaluate(() => {
+            const bouton = [...document.querySelectorAll('#module-bibliotheque button')].find((b) => b.textContent.trim() === 'Masquer le texte');
+            bouton?.click();
+          });
+          await new Promise((r) => setTimeout(r, 800));
+          await page.evaluate(() => {
+            const bloc = [...document.getElementById('ia-resultats').children]
+              .find((b) => /^Chapter 9:/.test(b.textContent.trim()));
+            bloc.scrollIntoView({ block: 'start' });
+          });
+          await new Promise((r) => setTimeout(r, 800));
+          await toledoMasquerPrives(page);
+        },
+      },
+    ],
   },
   madrid: {
     // Servir depuis le dossier PARENT (2000_DigitalProducts/), sinon
@@ -67,6 +116,14 @@ const CONFIG_PRODUITS = {
     shots: [{}],
   },
 };
+
+async function toledoMasquerPrives(page) {
+  await page.evaluate(() => {
+    const prive = /Anna_s Archive|Advances in Financial/;
+    document.querySelectorAll('#module-bibliotheque .sidebar-item, #module-import .ds-card, #module-import [class*="traduction"]')
+      .forEach((e) => { if (prive.test(e.textContent) && e.textContent.length < 600) e.style.display = 'none'; });
+  });
+}
 
 const VIEWPORT_DEFAUT = { width: 1440, height: 900, deviceScaleFactor: 2 };
 const ATTENTE_CHARGEMENT_MS = 800;

@@ -3,19 +3,20 @@
     "id": "toledo",
     "nom": "toledo",
     "sousTitre": "traduction de PDF, 100 % locale",
-    "resume": "Traduire des livres et documents PDF entiers sur sa propre machine — aucune donnée envoyée vers le cloud.",
+    "resume": "Traduire des livres et documents PDF entiers sur sa propre machine — par défaut, aucune donnée ne quitte l'ordinateur.",
     "besoin": "Lire un document dans sa langue sans le confier à un service en ligne. toledo découpe le PDF en chapitres, le traduit avec un modèle LLM local (Ollama), et peut aussi le convertir en Markdown, générer des fiches d'étude par chapitre ou le lire à voix haute.",
     "demarche": {
       "declencheur": "Comme enseignant, je traduis régulièrement mes propres documents. Les outils en ligne habituels posaient une question simple mais non négociable : où va cette information une fois envoyée à un service externe ?",
       "question": "Peut-on traduire et résumer un document correctement, à coût nul, sans faire sortir le contenu de la machine — et est-ce que la même logique peut servir à autre chose qu'à la traduction ?",
-      "conception": "toledo tourne sur Ollama pour le prototype — un LLM local plutôt qu'une API infonuagique —, mais l'architecture est pensée pour y brancher un autre modèle plus tard : rien n'est envoyé à l'extérieur. Une fois cette base en place, la même mécanique a permis d'ajouter deux fonctions pédagogiques à tester avec mes étudiants : un résumé de document et un générateur de quiz. Le choix du « local » n'était pas qu'une question de coût — c'est la contrainte de confidentialité qui a dicté toute l'architecture. C'est aussi pour ça que toledo reste une application qui s'installe sur sa propre machine, sans version en ligne à essayer.",
+      "conception": "toledo tourne sur Ollama pour le prototype — un LLM local plutôt qu'une API infonuagique —, mais l'architecture est pensée pour y brancher un autre modèle plus tard : rien n'est envoyé à l'extérieur, sauf si l'utilisateur active lui-même des modèles cloud, avec un consentement explicite. Une fois cette base en place, la même mécanique a permis d'ajouter deux fonctions pédagogiques à tester avec mes étudiants : un résumé de document et un générateur de quiz. Le choix du « local » n'était pas qu'une question de coût — c'est la contrainte de confidentialité qui a dicté toute l'architecture. C'est aussi pour ça que toledo reste une application qui s'installe sur sa propre machine, sans version en ligne à essayer.",
       "revele": "La confidentialité se paie en vitesse et en qualité : un modèle local traduit plus lentement et demande plus de reprises qu'un modèle infonuagique, et le compromis ne vaut le coup que quand le document est réellement sensible. L'autre surprise est venue de la réutilisation — traduction, résumé et quiz reposent sur la même brique de découpage par chapitres : l'essentiel du travail était dans le pipeline, pas dans les fonctions elles-mêmes."
     },
     "stack": [
       "Python",
       "FastAPI",
-      "Ollama",
+      "Ollama (qwen3.8, gemma4)",
       "Piper / Kokoro (TTS)",
+      "OpenVoice (voix clonée)",
       "Tesseract (OCR)",
       "Swift (app macOS)"
     ],
@@ -29,19 +30,35 @@
         "statut": "livree"
       },
       {
-        "titre": "Synthèse vocale locale (Piper + Kokoro)",
+        "titre": "Synthèse vocale locale et voix clonée",
         "statut": "livree"
       },
       {
-        "titre": "OCR des PDF scannés (Tesseract)",
+        "titre": "Fiches d'étude par chapitre (points clés et quiz)",
         "statut": "livree"
       },
       {
-        "titre": "Fiches d'étude par chapitre",
+        "titre": "Original et traduction côte à côte",
         "statut": "livree"
       },
       {
-        "titre": "Refonte UX de l'app macOS",
+        "titre": "Documents scannés et à colonnes, recréés en PDF mis en page",
+        "statut": "livree"
+      },
+      {
+        "titre": "Accueil par objectif : lire, étudier, écouter, nettoyer",
+        "statut": "livree"
+      },
+      {
+        "titre": "Choix du modèle : qualité ou rapidité",
+        "statut": "livree"
+      },
+      {
+        "titre": "Modèles cloud, seulement avec consentement explicite",
+        "statut": "livree"
+      },
+      {
+        "titre": "OCR par un modèle de vision",
         "statut": "proposee"
       }
     ]

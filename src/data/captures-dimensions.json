@@ -48,18 +48,6 @@
     "width": 834,
     "height": 632
   },
-  "toledo-1.webp": {
-    "width": 1041,
-    "height": 760
-  },
-  "toledo-2.webp": {
-    "width": 1041,
-    "height": 760
-  },
-  "toledo-3.webp": {
-    "width": 1041,
-    "height": 760
-  },
   "madrid-7.webp": {
     "width": 1041,
     "height": 760
@@ -187,5 +175,17 @@
   "essen-1.webp": {
     "width": 659,
     "height": 638
+  },
+  "toledo-1.webp": {
+    "width": 1800,
+    "height": 1125
+  },
+  "toledo-2.webp": {
+    "width": 1800,
+    "height": 1125
+  },
+  "toledo-3.webp": {
+    "width": 1800,
+    "height": 1125
   }
 }

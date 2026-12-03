@@ -151,6 +151,11 @@ Aucune modification de composant nécessaire.
 
 ## Téléchargement protégé par mot de passe (6/9/2026)
 
+> **Retiré le 02/12/2026** : castellana n'est plus distribué en zip (les testeurs utilisent la version en ligne ;
+> décision de JP, carte E27 de castellana). Le champ `telechargement` est retiré des trois fiches et
+> `public/telechargements/castellana.zip` supprimé. Le mécanisme (bouton protégé dans `ProductExplorer.astro`) reste
+> en place, inactif : il ne s'affiche que pour une fiche qui porte ce champ. La suite de cette section est l'historique.
+
 JP veut donner accès à **castellana** (`trading-assistant`, un autre produit
 du portfolio) à deux testeurs (Louis, Guillaume) sans passer par un accès
 collaborateur GitHub privé — un lien de téléchargement direct sur iecho.ca,
